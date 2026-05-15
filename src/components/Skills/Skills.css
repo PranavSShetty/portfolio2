@@ -1,0 +1,233 @@
+.skills-section {
+  background: var(--bg-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.skills-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,255,65,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,65,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.skills-header {
+  margin-bottom: 50px;
+}
+
+.skills-heading {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  line-height: 0.9;
+  margin-top: 16px;
+}
+
+/* ═══ TABS ═══ */
+.skill-tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.skill-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--gray-light);
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-tab::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: var(--tab-color);
+  transition: width 0.3s ease;
+}
+
+.skill-tab:hover::before,
+.skill-tab--active::before { width: 100%; }
+
+.skill-tab:hover, .skill-tab--active {
+  border-color: var(--tab-color);
+  color: var(--tab-color);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--tab-color) 15%, transparent);
+}
+
+.tab-icon { font-size: 1rem; }
+.tab-count { color: var(--gray); font-size: 0.6rem; margin-left: 4px; }
+
+/* ═══ PILLS ═══ */
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 60px;
+}
+
+.skill-pill {
+  padding: 8px 16px;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--white);
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  animation-delay: var(--delay);
+}
+
+.skill-pill:hover {
+  border-color: var(--pill-color);
+  color: var(--pill-color);
+  box-shadow: 0 0 15px color-mix(in srgb, var(--pill-color) 20%, transparent);
+  transform: translateY(-2px);
+}
+
+.pill-idx {
+  font-size: 0.55rem;
+  color: var(--gray);
+}
+
+.pill-scan-bar {
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 2px;
+  background: var(--pill-color);
+  width: 0;
+  transition: width 0.4s ease;
+}
+
+.skill-pill.scanning .pill-scan-bar {
+  width: 100%;
+  animation: scanBar 1.5s ease-in-out;
+}
+
+@keyframes scanBar {
+  0% { width: 0; opacity: 1; }
+  70% { width: 100%; opacity: 1; }
+  100% { width: 100%; opacity: 0; }
+}
+
+.skill-pill.scanning {
+  border-color: var(--pill-color) !important;
+  color: var(--pill-color) !important;
+  animation: scanPulse 1.5s ease-in-out;
+}
+
+@keyframes scanPulse {
+  0%, 100% { box-shadow: none; }
+  50% { box-shadow: 0 0 20px color-mix(in srgb, var(--pill-color) 30%, transparent); }
+}
+
+/* ═══ SCAN OVERLAY ═══ */
+.scan-overlay {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.scan-box {
+  background: rgba(5,5,5,0.95);
+  border: 1px solid var(--green);
+  padding: 16px 20px;
+  width: 260px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0,255,65,0.2);
+}
+
+.scan-line-anim {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--green), transparent);
+  animation: scanSweep 1.5s ease-in-out;
+}
+
+@keyframes scanSweep {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(100px); opacity: 0; }
+}
+
+.scan-label {
+  font-size: 0.65rem;
+  color: var(--green);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.scan-bar-wrap {
+  height: 4px;
+  background: rgba(0,255,65,0.1);
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.scan-progress {
+  height: 100%;
+  background: var(--col);
+  animation: fillBar 1.2s ease-out forwards;
+}
+
+@keyframes fillBar {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.scan-result {
+  font-size: 0.6rem;
+  color: var(--green);
+  letter-spacing: 2px;
+  margin-top: 8px;
+}
+
+/* ═══ RADAR ═══ */
+.skills-radar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.radar-svg {
+  opacity: 0.8;
+  animation: radarRotate 20s linear infinite;
+}
+
+@keyframes radarRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.radar-label {
+  font-size: 0.58rem;
+  color: var(--green);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  opacity: 0.6;
+}

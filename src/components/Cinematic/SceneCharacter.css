@@ -1,0 +1,86 @@
+.sc-wrap {
+  position: relative;
+  display: inline-block;
+  filter: drop-shadow(0 0 20px var(--gc, #00ff41));
+  will-change: transform;
+}
+.sc-flip svg { transform: scaleX(-1); }
+
+/* ── IDLE ── */
+.sc-idle { animation: scIdleFloat 3s ease-in-out infinite; }
+@keyframes scIdleFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+.sc-idle .sc-laptop { opacity: 1; }
+
+/* ── WALK ── */
+.sc-walk .sc-leg-left  { animation: scLegL .5s ease-in-out infinite alternate; transform-origin:40px 104px; }
+.sc-walk .sc-leg-right { animation: scLegR .5s ease-in-out infinite alternate; transform-origin:60px 104px; }
+.sc-walk .sc-arm-left  { animation: scArmL .5s ease-in-out infinite alternate; transform-origin:22px 72px; }
+.sc-walk .sc-arm-right { animation: scArmR .5s ease-in-out infinite alternate; transform-origin:78px 72px; }
+.sc-walk svg           { animation: scWalkBob .5s ease-in-out infinite alternate; }
+.sc-walk .sc-laptop { opacity: 0; }
+
+@keyframes scLegL  { from{transform:rotate(-22deg)} to{transform:rotate(22deg)} }
+@keyframes scLegR  { from{transform:rotate(22deg)}  to{transform:rotate(-22deg)} }
+@keyframes scArmL  { from{transform:rotate(18deg)}  to{transform:rotate(-18deg)} }
+@keyframes scArmR  { from{transform:rotate(-18deg)} to{transform:rotate(18deg)} }
+@keyframes scWalkBob { from{transform:translateY(0)} to{transform:translateY(-5px)} }
+
+/* ── RUN ── */
+.sc-run .sc-leg-left  { animation: scLegL .22s ease-in-out infinite alternate; transform-origin:40px 104px; }
+.sc-run .sc-leg-right { animation: scLegR .22s ease-in-out infinite alternate; transform-origin:60px 104px; }
+.sc-run .sc-arm-left  { animation: scArmL .22s ease-in-out infinite alternate; transform-origin:22px 72px; }
+.sc-run .sc-arm-right { animation: scArmR .22s ease-in-out infinite alternate; transform-origin:78px 72px; }
+.sc-run svg { animation: scRunLean .22s ease-in-out infinite alternate; }
+.sc-run .sc-motion-lines { opacity: 1 !important; animation: scMotion .22s ease-in-out infinite alternate; }
+.sc-run .sc-laptop { opacity: 0; }
+
+@keyframes scRunLean { from{transform:rotate(-8deg) translateY(-6px)} to{transform:rotate(-6deg)} }
+@keyframes scMotion  { from{opacity:0.8} to{opacity:0.2} }
+
+/* ── TYPE ── */
+.sc-type .sc-arm-left  { animation: scTypeL .12s ease-in-out infinite alternate; transform-origin:22px 72px; }
+.sc-type .sc-arm-right { animation: scTypeR .1s ease-in-out infinite alternate;  transform-origin:78px 72px; }
+.sc-type .sc-laptop { opacity: 1; }
+.sc-type svg { animation: scTypeHead .6s ease-in-out infinite; }
+
+@keyframes scTypeL { from{transform:rotate(-5deg)} to{transform:rotate(5deg)} }
+@keyframes scTypeR { from{transform:rotate(5deg)}  to{transform:rotate(-5deg)} }
+@keyframes scTypeHead { 0%,100%{transform:rotate(0)} 50%{transform:rotate(-3deg) translateY(-2px)} }
+
+/* ── READ ── */
+.sc-read svg { animation: scReadNod .9s ease-in-out infinite; }
+.sc-read .sc-arm-right { transform: rotate(-40deg); transform-origin:78px 72px; }
+.sc-read .sc-laptop { opacity: 0; }
+
+@keyframes scReadNod { 0%,100%{transform:rotate(-2deg)} 50%{transform:rotate(3deg)} }
+
+/* ── POINT ── */
+.sc-point .sc-arm-right { animation: scPoint .8s ease-in-out infinite alternate; transform-origin:78px 72px; }
+.sc-point .sc-arm-left  { animation: scArmL 1.5s ease-in-out infinite alternate; transform-origin:22px 72px; }
+.sc-point .sc-laptop { opacity: 0; }
+.sc-point svg { animation: scIdleFloat 2.5s ease-in-out infinite; }
+
+@keyframes scPoint { from{transform:rotate(-55deg) translateX(8px)} to{transform:rotate(-50deg) translateX(12px)} }
+
+/* ── PUNCH ── */
+.sc-punch .sc-arm-right { animation: scPunchArm .4s ease-out; transform-origin:78px 72px; }
+.sc-punch svg           { animation: scPunchBody .4s ease-out; }
+.sc-punch .sc-fist      { animation: scFistFlash .4s ease-out; }
+.sc-punch .sc-spark     { animation: scSpark .4s ease-out forwards; }
+.sc-punch .sc-laptop { opacity: 0; }
+
+@keyframes scPunchArm  { 0%{transform:rotate(0)} 30%{transform:rotate(-55deg) translateX(15px)} 100%{transform:rotate(0)} }
+@keyframes scPunchBody { 0%{transform:rotate(0)} 30%{transform:rotate(-8deg)} 100%{transform:rotate(0)} }
+@keyframes scFistFlash { 30%{fill:#ff4444; r:10} }
+@keyframes scSpark { 0%{r:0;opacity:1} 100%{r:20;opacity:0} }
+
+/* ── CROUCH ── */
+.sc-crouch svg { animation: scCrouchAnim .55s cubic-bezier(.36,.07,.19,.97); }
+@keyframes scCrouchAnim {
+  0%{transform:scaleY(.8) scaleX(1.1)}
+  25%{transform:scaleY(1.15) scaleX(.9) translateY(-5px)}
+  55%{transform:scaleY(1) scaleX(1) translateY(-12px)}
+  75%{transform:scaleY(1) scaleX(1)}
+  90%{transform:scaleY(.9) scaleX(1.08)}
+  100%{transform:scaleY(1) scaleX(1)}
+}

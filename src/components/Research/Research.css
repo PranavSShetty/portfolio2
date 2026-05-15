@@ -1,0 +1,205 @@
+.research-section {
+  background: var(--bg-primary);
+  border-top: var(--border-green);
+  position: relative;
+  overflow: hidden;
+}
+
+.research-bg-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bg-line {
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,212,255,0.06), transparent);
+  animation: lineSweep 6s linear infinite;
+  animation-delay: var(--delay);
+  top: calc(12.5% * var(--ri, 0));
+}
+
+@keyframes lineSweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.research-header {
+  margin-bottom: 60px;
+}
+
+.research-heading {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  line-height: 0.9;
+  margin-top: 16px;
+}
+
+.research-layout {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 50px;
+  align-items: start;
+}
+
+/* ═══ CHARACTER ═══ */
+.research-char-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: sticky;
+  top: 120px;
+  filter: drop-shadow(0 0 15px rgba(0,212,255,0.3));
+  animation: resCharFloat 3.5s ease-in-out infinite;
+}
+
+@keyframes resCharFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.research-char-label {
+  font-size: 0.58rem;
+  letter-spacing: 3px;
+  color: var(--blue);
+  text-align: center;
+}
+
+.research-char-dot {
+  width: 6px; height: 6px;
+  background: var(--blue);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--blue);
+  animation: pulseDot 1.5s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+/* ═══ DOSSIERS ═══ */
+.dossier-list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.dossier-card {
+  border: 1px solid rgba(0,212,255,0.15);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.dossier-card:hover {
+  transform: translateX(8px);
+  box-shadow: -4px 0 30px rgba(0,212,255,0.1), 0 0 30px rgba(0,212,255,0.05);
+  border-color: rgba(0,212,255,0.3);
+}
+
+.dossier-tab {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 20px;
+  background: rgba(0,212,255,0.04);
+  border-bottom: 1px solid rgba(0,212,255,0.12);
+}
+
+.dossier-id {
+  font-size: 0.62rem;
+  color: var(--blue);
+  letter-spacing: 3px;
+}
+
+.dossier-body {
+  padding: 20px;
+}
+
+.dossier-conf {
+  font-size: 0.65rem;
+  color: var(--blue);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.dossier-meta {
+  display: flex;
+  gap: 20px;
+  font-size: 0.6rem;
+  color: var(--gray);
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.dossier-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.dossier-abstract {
+  font-size: 0.8rem;
+  color: var(--gray-light);
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.dossier-bar {
+  height: 1px;
+  background: rgba(0,212,255,0.08);
+  overflow: hidden;
+  margin: 12px 0 8px;
+}
+
+.dossier-bar-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--blue), transparent);
+  animation: dossierBar 3s ease-in-out infinite;
+}
+
+@keyframes dossierBar {
+  0%, 100% { opacity: 0.4; transform: scaleX(0.7); transform-origin: left; }
+  50% { opacity: 1; transform: scaleX(1); }
+}
+
+.dossier-clearance {
+  font-size: 0.58rem;
+  color: var(--gray);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* ═══ STAMP ═══ */
+.dossier-stamp {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  border: 2px solid rgba(0,212,255,0.4);
+  color: rgba(0,212,255,0.6);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  padding: 4px 10px;
+  transform: rotate(8deg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.dossier-card:hover .dossier-stamp { opacity: 1; }
+
+@media (max-width: 768px) {
+  .research-layout {
+    grid-template-columns: 1fr;
+  }
+  .research-char { display: none; }
+}

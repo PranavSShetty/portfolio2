@@ -1,0 +1,224 @@
+.projects-section {
+  background: var(--bg-secondary);
+  border-top: var(--border-green);
+}
+
+.projects-header {
+  margin-bottom: 80px;
+}
+
+.projects-heading {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  line-height: 0.9;
+  margin-top: 16px;
+}
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+/* ═══ PROJECT SCENE ═══ */
+.project-scene {
+  position: relative;
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 24px;
+  align-items: start;
+  perspective: 1000px;
+}
+
+.project-scene.proj-right {
+  direction: rtl;
+}
+.project-scene.proj-right > * {
+  direction: ltr;
+}
+
+.proj-number {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  color: var(--proj-color);
+  opacity: 0.15;
+  line-height: 1;
+  margin-top: 20px;
+  flex-shrink: 0;
+}
+
+/* ═══ CARD ═══ */
+.proj-card {
+  padding: 0;
+  border-color: var(--proj-color);
+  border-opacity: 0.2;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid color-mix(in srgb, var(--proj-color) 20%, transparent);
+}
+
+.proj-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px color-mix(in srgb, var(--proj-color) 10%, transparent);
+}
+
+.proj-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  border-bottom: 1px solid color-mix(in srgb, var(--proj-color) 15%, transparent);
+  background: color-mix(in srgb, var(--proj-color) 4%, transparent);
+}
+
+.proj-codename {
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  color: var(--proj-color);
+  text-transform: uppercase;
+}
+
+/* ═══ CONTENT ═══ */
+.proj-content {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 24px;
+  padding: 24px;
+  align-items: start;
+}
+
+/* ═══ MINI HACKER ═══ */
+.proj-char {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+.mini-hacker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--char-color) 40%, transparent));
+  animation: miniFloat 3s ease-in-out infinite;
+}
+
+@keyframes miniFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.mini-hacker-action {
+  font-size: 1.2rem;
+  animation: actionPop 2s ease-in-out infinite;
+}
+
+@keyframes actionPop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3) rotate(10deg); }
+}
+
+/* ═══ INFO ═══ */
+.proj-subtitle {
+  font-size: 0.62rem;
+  letter-spacing: 3px;
+  color: var(--gray);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.proj-title {
+  font-family: var(--font-body);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.proj-desc {
+  font-size: 0.85rem;
+  color: var(--gray-light);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.proj-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.proj-bullet {
+  font-size: 0.72rem;
+  color: var(--gray-light);
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+
+.bullet-arrow {
+  color: var(--proj-color);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ═══ TAGS ═══ */
+.proj-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.proj-tag {
+  font-size: 0.62rem;
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--proj-color) 30%, transparent);
+  color: var(--proj-color);
+  letter-spacing: 1px;
+  opacity: 0;
+  background: color-mix(in srgb, var(--proj-color) 5%, transparent);
+}
+
+/* ═══ META ═══ */
+.proj-meta {
+  display: flex;
+  gap: 20px;
+  font-size: 0.62rem;
+  color: var(--gray);
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.proj-conf { color: var(--proj-color); }
+
+/* ═══ PROGRESS ═══ */
+.proj-progress {
+  height: 2px;
+  background: rgba(255,255,255,0.05);
+  overflow: hidden;
+}
+
+.proj-progress-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--proj-color), transparent);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+@media (max-width: 768px) {
+  .project-scene {
+    grid-template-columns: 1fr;
+  }
+  .proj-number { display: none; }
+  .proj-content {
+    grid-template-columns: 1fr;
+  }
+  .proj-char { display: none; }
+  .project-scene.proj-right { direction: ltr; }
+}

@@ -1,0 +1,255 @@
+/* ═══════════════════════════════════════════════════════
+   GLOBAL HACKER CHARACTER — Fixed screen follower
+═══════════════════════════════════════════════════════ */
+.global-hacker-wrap {
+  position: fixed;
+  z-index: 8000;
+  transform: translateX(-50%);
+  pointer-events: none;
+  will-change: left, bottom;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── SHADOW ── */
+.puppet-shadow {
+  width: 48px;
+  height: 8px;
+  background: radial-gradient(ellipse, rgba(0, 255, 65, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  margin-top: -2px;
+  transition: width 0.3s ease, opacity 0.3s ease;
+  filter: blur(3px);
+}
+
+.puppet-shadow.shadow-far {
+  width: 24px;
+  opacity: 0.3;
+}
+
+/* ── BASE SVG ── */
+.puppet-svg {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 4px 16px rgba(0, 255, 65, 0.3));
+}
+
+/* ── FACING via wrapper ── */
+.hacker-puppet { display: block; }
+.hacker-puppet.face-right { transform: scaleX(1); }
+.hacker-puppet.face-left  { transform: scaleX(-1); }
+
+/* ═══ IDLE ═══ */
+.hacker-puppet.idle .puppet-svg,
+.hacker-puppet.look .puppet-svg {
+  animation: idleFloat 2.8s ease-in-out infinite;
+}
+
+@keyframes idleFloat {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+/* ═══ LOOK ═══ */
+.hacker-puppet.look .puppet-svg {
+  animation: idleFloat 2.8s ease-in-out infinite;
+}
+
+@keyframes lookBounce {
+  0%  { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-4px) rotate(-2deg); }
+  75% { transform: translateY(-2px) rotate(1deg); }
+  100%{ transform: translateY(0) rotate(0deg); }
+}
+
+/* ═══ WALK ═══ */
+.hacker-puppet.walk .leg-left {
+  animation: legWalkL 0.42s ease-in-out infinite alternate;
+  transform-origin: 33px 88px;
+}
+.hacker-puppet.walk .leg-right {
+  animation: legWalkR 0.42s ease-in-out infinite alternate;
+  transform-origin: 47px 88px;
+}
+.hacker-puppet.walk .arm-left {
+  animation: armSwingL 0.42s ease-in-out infinite alternate;
+  transform-origin: 18px 64px;
+}
+.hacker-puppet.walk .arm-right {
+  animation: armSwingR 0.42s ease-in-out infinite alternate;
+  transform-origin: 62px 64px;
+}
+.hacker-puppet.walk .puppet-svg {
+  animation: walkBob 0.42s ease-in-out infinite alternate;
+}
+
+@keyframes legWalkL {
+  from { transform: rotate(-20deg); }
+  to   { transform: rotate(20deg); }
+}
+@keyframes legWalkR {
+  from { transform: rotate(20deg); }
+  to   { transform: rotate(-20deg); }
+}
+@keyframes armSwingL {
+  from { transform: rotate(16deg); }
+  to   { transform: rotate(-16deg); }
+}
+@keyframes armSwingR {
+  from { transform: rotate(-16deg); }
+  to   { transform: rotate(16deg); }
+}
+@keyframes walkBob {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-4px); }
+}
+
+/* ═══ RUN ═══ */
+.hacker-puppet.run .leg-left {
+  animation: legRunL 0.2s ease-in-out infinite alternate;
+  transform-origin: 33px 88px;
+}
+.hacker-puppet.run .leg-right {
+  animation: legRunR 0.2s ease-in-out infinite alternate;
+  transform-origin: 47px 88px;
+}
+.hacker-puppet.run .arm-left {
+  animation: armRunL 0.2s ease-in-out infinite alternate;
+  transform-origin: 18px 64px;
+}
+.hacker-puppet.run .arm-right {
+  animation: armRunR 0.2s ease-in-out infinite alternate;
+  transform-origin: 62px 64px;
+}
+.hacker-puppet.run .puppet-svg {
+  animation: runLean 0.2s ease-in-out infinite alternate;
+}
+
+@keyframes legRunL {
+  from { transform: rotate(-32deg); }
+  to   { transform: rotate(32deg); }
+}
+@keyframes legRunR {
+  from { transform: rotate(32deg); }
+  to   { transform: rotate(-32deg); }
+}
+@keyframes armRunL {
+  from { transform: rotate(26deg); }
+  to   { transform: rotate(-26deg); }
+}
+@keyframes armRunR {
+  from { transform: rotate(-26deg); }
+  to   { transform: rotate(26deg); }
+}
+@keyframes runLean {
+  from { transform: rotate(-8deg) translateY(-5px); }
+  to   { transform: rotate(-6deg) translateY(0); }
+}
+
+/* ═══ CLICK / JUMP ═══ */
+.hacker-puppet.click .puppet-svg,
+.hacker-puppet.jump .puppet-svg {
+  animation: jumpSquash 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes jumpSquash {
+  0%   { transform: scaleY(0.82) scaleX(1.15); }
+  18%  { transform: scaleY(1.18) scaleX(0.88) translateY(-2px); }
+  45%  { transform: scaleY(1) scaleX(1) translateY(-10px); }
+  70%  { transform: scaleY(1) scaleX(1) translateY(0); }
+  82%  { transform: scaleY(0.88) scaleX(1.1); }
+  100% { transform: scaleY(1) scaleX(1); }
+}
+
+/* Punch arm on click */
+.hacker-puppet.click .arm-right {
+  animation: armPunch 0.48s ease-out;
+  transform-origin: 62px 64px;
+}
+.hacker-puppet.click .fist-right {
+  animation: fistFlash 0.48s ease-out;
+}
+
+@keyframes armPunch {
+  0%   { transform: rotate(0deg) translateX(0); }
+  25%  { transform: rotate(-50deg) translateX(10px); }
+  55%  { transform: rotate(-35deg) translateX(5px); }
+  100% { transform: rotate(0deg) translateX(0); }
+}
+
+@keyframes fistFlash {
+  0%   { transform: scale(1); }
+  25%  { transform: scale(1.6); }
+  100% { transform: scale(1); }
+}
+
+.hacker-puppet.click .arm-left {
+  animation: armRecoil 0.48s ease-out;
+  transform-origin: 18px 64px;
+}
+
+@keyframes armRecoil {
+  0%, 100% { transform: rotate(0deg); }
+  25%       { transform: rotate(24deg); }
+}
+
+.hacker-puppet.click .leg-left,
+.hacker-puppet.click .leg-right {
+  animation: legCrouch 0.55s ease-out;
+  transform-origin: 40px 88px;
+}
+
+@keyframes legCrouch {
+  0%   { transform: scaleY(1); }
+  20%  { transform: scaleY(0.72); }
+  55%  { transform: scaleY(1.06); }
+  100% { transform: scaleY(1); }
+}
+
+/* ═══ SPEECH BUBBLE ═══ */
+.hacker-bubble {
+  position: absolute;
+  bottom: 132px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(5, 5, 5, 0.95);
+  border: 1px solid var(--green);
+  color: var(--green);
+  font-size: 0.58rem;
+  letter-spacing: 2px;
+  padding: 5px 11px;
+  white-space: nowrap;
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.35), inset 0 0 10px rgba(0,255,65,0.04);
+  animation: bubblePop 1.8s ease forwards;
+  pointer-events: none;
+  border-radius: 2px;
+}
+
+.hacker-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid var(--green);
+}
+
+@keyframes bubblePop {
+  0%  { opacity: 0; transform: translateX(-50%) translateY(8px) scale(0.75); }
+  12% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1.04); }
+  18% { transform: translateX(-50%) translateY(0) scale(1); }
+  72% { opacity: 1; }
+  100%{ opacity: 0; transform: translateX(-50%) translateY(-10px) scale(0.9); }
+}
+
+/* ═══ MOBILE ═══ */
+@media (max-width: 768px) {
+  .global-hacker-wrap {
+    display: none;
+  }
+}

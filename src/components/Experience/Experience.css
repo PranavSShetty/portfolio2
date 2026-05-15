@@ -1,0 +1,244 @@
+.experience-section {
+  background: var(--bg-secondary);
+  border-top: var(--border-green);
+}
+
+.exp-header { margin-bottom: 40px; }
+
+.exp-heading {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  line-height: 0.9;
+  margin-top: 16px;
+}
+
+/* ═══ LOG ═══ */
+.exp-log {
+  margin-bottom: 50px;
+  padding: 16px;
+  border-left: 2px solid rgba(0,255,65,0.3);
+  background: rgba(0,255,65,0.02);
+}
+
+.exp-log-line {
+  font-size: 0.65rem;
+  color: var(--green);
+  letter-spacing: 1px;
+  line-height: 2;
+  opacity: 0;
+}
+
+/* ═══ TIMELINE ═══ */
+.exp-timeline {
+  position: relative;
+  padding-left: 40px;
+  margin-bottom: 80px;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, var(--green), rgba(0,255,65,0.1));
+}
+
+.exp-entry {
+  position: relative;
+  margin-bottom: 40px;
+  opacity: 0;
+}
+
+.entry-dot {
+  position: absolute;
+  left: -36px;
+  top: 20px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% { box-shadow: 0 0 10px var(--green); }
+  50% { box-shadow: 0 0 20px var(--green), 0 0 30px rgba(0,255,65,0.3); }
+}
+
+.entry-card {
+  border-color: rgba(0,255,65,0.15);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.entry-card:hover {
+  transform: translateX(8px);
+  box-shadow: 0 0 30px rgba(0,255,65,0.1);
+}
+
+.entry-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  border-bottom: 1px solid rgba(0,255,65,0.1);
+  background: rgba(0,255,65,0.03);
+}
+
+.date-badge {
+  font-size: 0.65rem;
+  color: var(--green);
+  letter-spacing: 2px;
+}
+
+.entry-body {
+  padding: 20px;
+}
+
+.entry-company {
+  font-size: 0.65rem;
+  color: var(--gray);
+  letter-spacing: 3px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.entry-role {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.entry-location {
+  font-size: 0.65rem;
+  color: var(--gray);
+  margin-bottom: 16px;
+}
+
+.entry-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.entry-bullet {
+  font-size: 0.75rem;
+  color: var(--gray-light);
+  display: flex;
+  gap: 8px;
+  line-height: 1.5;
+}
+
+.entry-active-bar {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.active-bar-fill {
+  height: 2px;
+  width: 80px;
+  background: linear-gradient(90deg, var(--green), transparent);
+  animation: activePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes activePulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* ═══ EDUCATION ═══ */
+.education-block {
+  margin-bottom: 60px;
+}
+
+.edu-label { margin-bottom: 20px; display: block; }
+
+.edu-card {
+  border-color: rgba(0,212,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px;
+  gap: 20px;
+}
+
+.edu-degree {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.edu-college {
+  font-size: 0.75rem;
+  color: var(--blue);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.edu-meta {
+  display: flex;
+  gap: 20px;
+  font-size: 0.62rem;
+  color: var(--gray);
+}
+
+.edu-badge {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: rgba(0,212,255,0.15);
+  flex-shrink: 0;
+  letter-spacing: 4px;
+}
+
+/* ═══ CERTS ═══ */
+.certs-label { margin-bottom: 20px; display: block; }
+
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.cert-card {
+  padding: 20px;
+  border: 1px solid rgba(0,255,65,0.1);
+  opacity: 0;
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cert-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0,255,65,0.1);
+  border-color: rgba(0,255,65,0.25);
+}
+
+.cert-icon { font-size: 1.5rem; }
+
+.cert-name {
+  font-size: 0.75rem;
+  color: var(--white);
+  letter-spacing: 1px;
+  line-height: 1.4;
+}
+
+.cert-issuer {
+  font-size: 0.62rem;
+  color: var(--green);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.cert-date {
+  font-size: 0.58rem;
+  color: var(--gray);
+  letter-spacing: 1px;
+}

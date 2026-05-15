@@ -1,0 +1,48 @@
+.skills-3d-scene {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: #050505;
+  overflow: hidden;
+}
+
+.skills-canvas-container {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.skills-overlay {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  text-align: center;
+  pointer-events: none;
+}
+
+.skills-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 6rem);
+  color: var(--white);
+  letter-spacing: 12px;
+  margin: 0;
+  background: linear-gradient(180deg, #fff 0%, #aaa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 30px rgba(255,255,255,0.2);
+}
+
+.skills-sub {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--green);
+  letter-spacing: 4px;
+  margin-top: 10px;
+  opacity: 0.8;
+}
+
+/* Custom styles for the 3D spheres labels */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap');
